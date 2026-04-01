@@ -1,2 +1,5 @@
 from . import hifigan
-from . import hifigan_nsf
+try:
+    from . import hifigan_nsf
+except ImportError:
+    pass

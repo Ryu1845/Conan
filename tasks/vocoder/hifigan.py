@@ -4,7 +4,8 @@ import torch
 import torch.nn.functional as F
 from torch import nn
 import utils
-from modules.fastspeech.multi_window_disc import Discriminator
+from utils.commons.ckpt_utils import load_ckpt
+from modules.tts.iclspeech.multi_window_disc import Discriminator
 from modules.vocoder.hifigan.hifigan_causal import (
     MultiPeriodDiscriminator,
     MultiScaleDiscriminator,
@@ -83,12 +84,12 @@ class HifiGanTask(VocoderBaseTask):
             )
         print_arch(self.model_gen)
         if hparams["load_ckpt"] != "":
-            self.load_ckpt(
-                hparams["load_ckpt"], "model_gen", "model_gen", force=True, strict=True
+            load_ckpt(
+                self.model_gen, hparams["load_ckpt"], "model_gen", force=True, strict=True
             )
-            self.load_ckpt(
+            load_ckpt(
+                self.model_disc,
                 hparams["load_ckpt"],
-                "model_disc",
                 "model_disc",
                 force=True,
                 strict=True,

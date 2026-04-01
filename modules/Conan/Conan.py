@@ -331,7 +331,6 @@ class Conan(FastSpeech):
 
         if infer:
             uv = uv_pred[:, :, 0] > 0
-            # print(f'uv:{uv},content:{ret["content"]}')
             if "content" in ret:
                 content_padding_mask = ret["content"] == self.hparams['silent_token']  # assume -1 is padding index
                 if content_padding_mask.shape == uv.shape:

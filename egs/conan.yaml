@@ -2,6 +2,7 @@ base_config: egs/egs_bases/tts/fs.yaml
 task_cls: tasks.Conan.Conan.ConanTask
 binary_data_dir: 'data/binary/vc'
 processed_data_dir: 'data/processed/vc'
+metafile_path: 'data/processed/vc/metadata_vctk_librittsr_gt.json'
 binarizer_cls: data_gen.conan_binarizer.ConanBinarizer
 
 valid_prefixes: [
@@ -41,7 +42,7 @@ f0_max: 1000
 f0_min: 50
 
 # speaker params
-num_spk: 120
+num_spk: 1268
 use_spk_id: false
 use_spk_embed: false
 use_spk_prompt: false
@@ -158,3 +159,7 @@ predictor_grad: 1.0
 style: false
 silent_token: 57
 content_embedding_dim: 102
+
+# pitch extractor
+pe: rmvpe
+pe_ckpt: checkpoints/rmvpe.pt

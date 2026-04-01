@@ -180,7 +180,8 @@ if __name__ == "__main__":
     set_hparams()
     # Example usage: update with your own wav paths
     demo = [
-        {"ref_wav": "path/to/reference_audio.wav", "src_wav": "path/to/source_audio.wav"},
+        {"ref_wav": "data/audio/p334/p334_001_mic2.wav", "src_wav": "data/audio/p231/p231_001_mic2.wav"},
+        {"ref_wav": "data/audio/p334/p334_001_mic2.wav", "src_wav": "data/audio/p231/p231_002_mic2.wav"},
     ]
     
     engine = StreamingVoiceConversion(hparams)

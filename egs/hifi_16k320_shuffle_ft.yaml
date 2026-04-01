@@ -1,0 +1,27 @@
+base_config:
+  - egs/hifi_16k320_shuffle.yaml
+
+# Point to Conan-predicted mel data
+binary_data_dir: 'data/binary/vc_vocoder_ft'
+
+# Fine-tune from existing vocoder checkpoint
+load_ckpt: checkpoints/hifigan_vc/model_ckpt_steps_1000000.ckpt
+
+# Lower LR for fine-tuning
+generator_optimizer_params:
+  lr: 0.00005
+discriminator_optimizer_params:
+  lr: 0.00005
+
+# Shorter schedule
+max_updates: 100000
+val_check_interval: 2000
+num_ckpt_keep: 5
+
+# Decay slower
+generator_scheduler_params:
+  step_size: 1000
+  gamma: 0.999
+discriminator_scheduler_params:
+  step_size: 1000
+  gamma: 0.999

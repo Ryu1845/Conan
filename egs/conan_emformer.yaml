@@ -1,6 +1,6 @@
 base_config: egs/egs_bases/tts/fs.yaml
 task_cls: tasks.Conan.Conan.ConanTask
-binary_data_dir: 'data/binary/vc_6layer'
+binary_data_dir: 'data/binary/vc'
 processed_data_dir: 'data/processed/vc'
 binarizer_cls: data_gen.conan_binarizer.ConanBinarizer
 
@@ -41,7 +41,7 @@ f0_max: 1000
 f0_min: 50
 
 # speaker params
-num_spk: 120
+num_spk: 1268
 use_spk_id: false
 use_spk_embed: false
 use_spk_prompt: false
@@ -160,7 +160,7 @@ silent_token: 57
 content_embedding_dim: 102
 
 # Emformer-related parameters
-emformer_ckpt: checkpoints/emformer_test2
+emformer_ckpt: checkpoints/emformer_training
 emformer_layers: 6
 chunk_size: 80
 right_context: 2

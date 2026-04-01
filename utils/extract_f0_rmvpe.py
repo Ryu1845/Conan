@@ -100,7 +100,7 @@ class F0Extractor:
     def generate_batch(items, hparams, binarization_args, device=None, task_id=-1, bsz=1, max_tokens=100000, our_save_dir='/work/hdd/bcza/usertian/vctk-controlvc16k/wav16_silence_trimmed_padded_f0/'):
         # f0_dict = {}
         # pe = hparams.get('pe', 'pw')
-        rmvpe = RMVPE("/storage/baotong/workspace/streamvc/streamvc_checkpoint/rmvpe.pt", device=device)
+        rmvpe = RMVPE(hparams.get('pe_ckpt', 'checkpoints/rmvpe.pt'), device=device)
         bad=0
 
         item_names = list(items.keys())
@@ -153,15 +153,15 @@ class F0Extractor:
                 continue
 
             with torch.no_grad():
-                rmvpe.get_pitch_batch(
+                f0s, uvs = rmvpe.get_pitch_batch(
                     wavs, sample_rate=hparams['audio_sample_rate'],
                     hop_size=hparams['hop_size'],
-                    lengths=lengths, npy_fns=npy_fns,
+                    lengths=lengths,
                     fmax=hparams['f0_max'],
                     fmin=hparams['f0_min']
                 )
-                # np.save(wav_fn.replace(".wav", ".npy"),f0s)
-                # print(wav_fn.replace(".wav", ".npy"))
+                for idx, npy_fn in enumerate(npy_fns):
+                    np.save(npy_fn, f0s[idx])
             # for idx in range(len(f0s)):
             #     f0_dict[batch[idx]] = f0s[idx]
         print(bad,'bad')
