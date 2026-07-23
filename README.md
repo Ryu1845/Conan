@@ -169,6 +169,44 @@ CUDA_VISIBLE_DEVICES=0 python inference/Conan.py \
 ```
 Use the exp_name that contains the trained main model checkpoints, and update your config with the trained Emformer checkpoint and HifiGAN checkpoint.
 
+### MLX CUDA Inference
+
+The MLX port uses a separate, torch-free runtime. Keep the root environment for
+training and checkpoint conversion:
+
+```bash
+uv sync --project mlx_runtime --locked
+
+PYTHONPATH="$PWD" .venv/bin/python scripts/convert_mlx_checkpoints.py \
+  --conan checkpoints/conan_training/model_ckpt_steps_200000.ckpt \
+  --emformer checkpoints/emformer_training/model_ckpt_steps_300000.ckpt \
+  --hifigan checkpoints/hifigan_vc/model_ckpt_steps_1000000.ckpt \
+  --output-dir checkpoints/mlx
+```
+
+Run inference in the isolated MLX CUDA environment:
+
+```bash
+CUDA_VISIBLE_DEVICES=0 PYTHONPATH="$PWD" \
+  uv run --project mlx_runtime --locked python inference/Conan_mlx.py \
+  --weights-dir checkpoints/mlx \
+  --ref-wav path/to/reference.wav \
+  --src-wav path/to/source.wav \
+  --output path/to/converted.wav
+```
+
+`--weights-dir` defaults to `checkpoints/mlx`. The runtime resolves the
+immutable generation named by `CURRENT`, verifies all bundle hashes, requires
+an MLX CUDA GPU, and atomically replaces the output WAV. It preserves the
+deployed prefix-recomputed causal vocoder behavior; it is not a cached,
+bounded-cost vocoder stream.
+
+To regenerate and check the cross-process PyTorch/MLX parity reference, use
+`scripts/export_pytorch_reference.py`, then run the tests with
+`CONAN_MLX_REFERENCE=<reference-dir>`, followed by
+`scripts/verify_mlx_parity.py`. The PyTorch exporter runs only in the root
+environment; the tests and verifier run only with `--project mlx_runtime`.
+
 ## Checkpoints
 You can download pre-trained model checkpoints from [Google Drive](https://drive.google.com/drive/folders/1QhnECo2L4xfXDgdrnM6L1xpsH7u3iRvj?usp=sharing).
 
